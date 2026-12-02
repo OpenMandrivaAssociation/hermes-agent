@@ -1,6 +1,6 @@
 Name:		hermes-agent
 Epoch:		1
-Version:	0.23.5
+Version:	0.23.6
 Release:	1
 Summary:	Self-improving AI agent from Nous Research
 License:	MIT
@@ -53,16 +53,21 @@ Requires:	python%{pyver}dist(watchfiles)
 Requires:	python%{pyver}dist(python-multipart)
 Requires:	python%{pyver}dist(ptyprocess)
 Requires:	python%{pyver}dist(pillow)
+Requires:	python%{pyver}dist(aiohttp)
+Requires:	python%{pyver}dist(qrcode)
+Requires:	python%{pyver}dist(firecrawl-anydoc)
+Requires:	python%{pyver}dist(browser-harness)
+Requires:	python%{pyver}dist(pillow-heif)
+Requires:	python%{pyver}dist(resvg-py)
 Recommends:	ollama
 Recommends:	llama-cpp-server
 Recommends:	ripgrep
 Recommends:	git-core
 Recommends:	ffmpeg
 Recommends:	nodejs
-Suggests:	python%{pyver}dist(firecrawl-anydoc)
-Suggests:	python%{pyver}dist(browser-harness)
-Suggests:	python%{pyver}dist(pillow-heif)
-Suggests:	python%{pyver}dist(resvg-py)
+# NeMo Relay is a native runtime. Import failure falls back to
+# NoopRelayRuntime. It is not packaged: PyPI publishes wheels and an
+# sdist that is not yet built from source here.
 
 %description
 Hermes Agent is a self-improving AI agent built by Nous Research.
