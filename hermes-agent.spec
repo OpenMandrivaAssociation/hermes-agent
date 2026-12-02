@@ -148,5 +148,10 @@ rm -f %{buildroot}%{_bindir}/hermes-omv-wrap
 %{py_sitedir}/persistence
 %{py_sitedir}/session_rules
 %{py_sitedir}/utils
+%{py_sitedir}/approval
+%{py_sitedir}/bots
+%{py_sitedir}/browser
+%{py_sitedir}/speech
+%{py_sitedir}/terminal_backends
 %{py_sitedir}/*.py
 %{py_sitedir}/hermes_agent-*.*-info
