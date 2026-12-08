@@ -1,6 +1,6 @@
 Name:		hermes-agent
 Epoch:		1
-Version:	0.23.6
+Version:	1.0.0
 Release:	1
 Summary:	Self-improving AI agent from Nous Research
 License:	MIT
@@ -39,6 +39,7 @@ Requires:	python%{pyver}dist(prompt-toolkit)
 Requires:	python%{pyver}dist(croniter)
 Requires:	python%{pyver}dist(snowballstemmer)
 Requires:	python%{pyver}dist(packaging)
+Requires:	python%{pyver}dist(defusedxml)
 Requires:	python%{pyver}dist(markdown)
 Requires:	python%{pyver}dist(pyjwt)
 Requires:	python%{pyver}dist(urllib3)
@@ -98,7 +99,8 @@ python -m pip install \
 	.
 
 install -d %{buildroot}%{_datadir}/%{name}
-cp -a skills optional-skills locales optional-mcps \
+# optional-mcps/ is gone in 1.0.0; the catalog is the live plugin index.
+cp -a skills optional-skills locales \
 	%{buildroot}%{_datadir}/%{name}/
 
 # Prefer /usr/bin/python; wrap to point at bundled assets.
