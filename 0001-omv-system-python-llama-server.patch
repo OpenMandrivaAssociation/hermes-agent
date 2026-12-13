@@ -1,5 +1,5 @@
---- a/hermes_cli/local_runtime/binaries.py	2026-10-15 07:52:56.000000000 +0200
-+++ b/hermes_cli/local_runtime/binaries.py	2026-10-16 19:21:24.123715365 +0200
+--- a/hermes_cli/local_runtime/binaries.py
++++ b/hermes_cli/local_runtime/binaries.py
 @@ -6,6 +6,7 @@
  import logging
  import os
@@ -8,7 +8,7 @@
  import threading
  from contextlib import contextmanager, suppress
  from dataclasses import dataclass
-@@ -113,8 +114,23 @@
+@@ -144,8 +145,23 @@
      return None
  
  
@@ -32,7 +32,7 @@
      vendor = None
      if backend == "auto":
          from hermes_cli.local_runtime.bootstrap import _detect_gpu_vendor
-@@ -244,6 +260,9 @@
+@@ -276,6 +292,9 @@
                    pause_event: threading.Event | None = None,
                    download_progress: ProgressFn | None = None) -> Engine:
      """Only deliberate install/update jobs call this. PM verifies every archive and publishes."""
@@ -42,8 +42,8 @@
      resolved = resolve_backend(backend)
      pm.ensure(BACKEND_PACKAGES[resolved], explicit=True, progress=progress,
                pause_event=pause_event, download_progress=download_progress)
---- a/pyproject.toml	2026-10-15 07:52:56.000000000 +0200
-+++ b/pyproject.toml	2026-10-16 19:21:24.123912738 +0200
+--- a/pyproject.toml
++++ b/pyproject.toml
 @@ -12,7 +12,9 @@
  # to get thru their update step on old python.
  # Shortly after they do, we update to our latest python.
@@ -55,7 +55,7 @@
  authors = [{ name = "Nous Research" }]
  license = "MIT"
  license-files = ["LICENSE"]
-@@ -220,7 +222,8 @@
+@@ -230,7 +232,8 @@
    # 738 CPython reports sys_platform == 'android' and never matched.) Pre-GKI
    # devices can still slip through; they get the same resolution failure as
    # before, worked around by installing with `--no-deps` or an older release.

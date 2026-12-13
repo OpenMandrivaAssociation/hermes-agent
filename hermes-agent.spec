@@ -1,6 +1,6 @@
 Name:		hermes-agent
 Epoch:		1
-Version:	1.0.2
+Version:	1.0.3
 Release:	1
 Summary:	Self-improving AI agent from Nous Research
 License:	MIT
