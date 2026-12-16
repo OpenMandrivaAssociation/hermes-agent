@@ -1,6 +1,6 @@
 Name:		hermes-agent
 Epoch:		1
-Version:	1.0.4
+Version:	1.0.5
 Release:	1
 Summary:	Self-improving AI agent from Nous Research
 License:	MIT
@@ -145,6 +145,7 @@ rm -f %{buildroot}%{_bindir}/hermes-omv-wrap
 %{py_sitedir}/plugins
 %{py_sitedir}/providers
 %{py_sitedir}/hermes_platform
+%{py_sitedir}/hermes_secret_port
 %{py_sitedir}/hermes_agent
 %{py_sitedir}/pm
 %{py_sitedir}/persistence
